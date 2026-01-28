@@ -2,6 +2,7 @@ import google.generativeai as genai
 from flask import Flask, request, render_template, jsonify
 import pymysql
 from difflib import SequenceMatcher
+import os
 
 app = Flask(__name__)
 
@@ -10,12 +11,7 @@ db = pymysql.connect(host='localhost', user='root', password='', db='mockmate',p
 cursor = db.cursor()
 
 # Google Gemini API Key
-# GOOGLE_API_KEY = 'AIzaSyAzL1VBdXYPWO1CCWcx7-tDiEd2-zgJvlQ'
-# GOOGLE_API_KEY = 'AIzaSyBhQDs09NUFfpxfrMEo9-SnaX6TTVcQeqw'
-# GOOGLE_API_KEY = 'AIzaSyD_i6i_wRl_ENWE0wWhl32n2Piy13Wq6sI'
-GOOGLE_API_KEY = 'AIzaSyBChsFF0D45O2C_OMzIcFFzqF9vWBs-stY'
-
-
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 genai.configure(api_key=GOOGLE_API_KEY)
 
