@@ -1,0 +1,356 @@
+{% include "public_header.html" %}
+<br><br><br><br>
+    <style>
+        body {
+            /* display: flex; */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #2c3e50, #4ca1af);
+        }
+        .form-container {
+            margin-top: 7%;
+            margin-left: 35%;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        .form-container h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+            text-transform: uppercase;
+        }
+        .form-container input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 25px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .form-container .btn-success {
+            width: 90%;
+            padding: 12px;
+            background-color: #4ca1af;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .form-container .btn-success:hover {
+            background-color: #3c8e9e;
+        }
+        .form-container .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1><u>REGISTER FORM</u></h1>
+        <form method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+            <input type="text" name="username" id="username" placeholder="User Name" required>
+            <span class="error" id="usernameError"></span>
+
+            <input type="password" name="password" id="password" placeholder="Password" required>
+            <span class="error" id="passwordError"></span>
+
+            <input type="text" name="fname" id="fname" placeholder="First Name" required>
+            <span class="error" id="fnameError"></span>
+
+            <input type="text" name="lname" id="lname" placeholder="Last Name" required>
+            <span class="error" id="lnameError"></span>
+
+            <input type="text" name="place" id="place" placeholder="Place" required>
+            <span class="error" id="placeError"></span>
+
+            <input type="tel" name="phone" id="phone" placeholder="Phone" pattern="[0-9]{10}" required>
+            <span class="error" id="phoneError"></span>
+
+            <input type="email" name="email" id="email" placeholder="Email" required>
+            <span class="error" id="emailError"></span>
+
+            <input type="text" name="q" id="q" placeholder="Qualification" required>
+            <span class="error" id="qError"></span>
+            Please Upload Your Images
+            <input type="file" name="img1" id="img1" class="form-control" accept="image/*" required>
+            <span class="error" id="img1Error"></span>
+
+            <input type="file" name="img2" id="img2" class="form-control" accept="image/*" required>
+            <span class="error" id="img2Error"></span>
+
+            <input type="file" name="img3" id="img3" class="form-control" accept="image/*" required>
+            <span class="error" id="img3Error"></span>
+
+            <input type="submit" name="register" class="btn-success" value="Register">
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            let valid = true;
+
+            // Clear previous error messages
+            document.getElementById("usernameError").innerText = "";
+            document.getElementById("passwordError").innerText = "";
+            document.getElementById("fnameError").innerText = "";
+            document.getElementById("lnameError").innerText = "";
+            document.getElementById("placeError").innerText = "";
+            document.getElementById("phoneError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("qError").innerText = "";
+            document.getElementById("img1Error").innerText = "";
+            document.getElementById("img2Error").innerText = "";
+            document.getElementById("img3Error").innerText = "";
+
+            // Username validation
+            const username = document.getElementById("username").value;
+            if (username.length < 4) {
+                document.getElementById("usernameError").innerText = "Username must be at least 4 characters long";
+                valid = false;
+            }
+
+            // Password validation
+            const password = document.getElementById("password").value;
+            if (password.length < 6) {
+                document.getElementById("passwordError").innerText = "Password must be at least 6 characters long";
+                valid = false;
+            }
+
+            // First Name validation
+            const fname = document.getElementById("fname").value;
+            if (!fname.match(/^[a-zA-Z]+$/)) {
+                document.getElementById("fnameError").innerText = "First name can only contain letters";
+                valid = false;
+            }
+
+            // Last Name validation
+            const lname = document.getElementById("lname").value;
+            if (!lname.match(/^[a-zA-Z]+$/)) {
+                document.getElementById("lnameError").innerText = "Last name can only contain letters";
+                valid = false;
+            }
+
+            // Place validation
+            const place = document.getElementById("place").value;
+            if (!place.match(/^[a-zA-Z ]+$/)) {
+                document.getElementById("placeError").innerText = "Place can only contain letters and spaces";
+                valid = false;
+            }
+
+            // Phone validation
+            const phone = document.getElementById("phone").value;
+            if (!phone.match(/^[0-9]{10}$/)) {
+                document.getElementById("phoneError").innerText = "Phone number must be a 10-digit number";
+                valid = false;
+            }
+
+            // Email validation (handled automatically by input type="email")
+
+            // Qualification validation
+            const q = document.getElementById("q").value;
+            if (q.trim() === "") {
+                document.getElementById("qError").innerText = "Qualification cannot be empty";
+                valid = false;
+            }
+
+            // Image validation
+            const img1 = document.getElementById("img1").files.length;
+            const img2 = document.getElementById("img2").files.length;
+            const img3 = document.getElementById("img3").files.length;
+
+            if (img1 === 0) {
+                document.getElementById("img1Error").innerText = "Please upload Image 1";
+                valid = false;
+            }
+
+            if (img2 === 0) {
+                document.getElementById("img2Error").innerText = "Please upload Image 2";
+                valid = false;
+            }
+
+            if (img3 === 0) {
+                document.getElementById("img3Error").innerText = "Please upload Image 3";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+
+   
+
+
+    <!-- <h1 align="center"><u>REGISTER FORM</u></h1>
+    <form method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+        <table align="center">
+            <tr>
+                <td> User Name</td>
+                <td><input type="text" name="username" id="username" required></td>
+                <td><span class="error" id="usernameError"></span></td>
+            </tr>
+            <tr>
+                <td>Password</td>
+                <td><input type="password" name="password" id="password" required></td>
+                <td><span class="error" id="passwordError"></span></td>
+            </tr>
+            <tr>
+                <td>First Name</td>
+                <td><input type="text" name="fname" id="fname" required></td>
+                <td><span class="error" id="fnameError"></span></td>
+            </tr>
+            <tr>
+                <td>Last Name</td>
+                <td><input type="text" name="lname" id="lname" required></td>
+                <td><span class="error" id="lnameError"></span></td>
+            </tr>
+            <tr>
+                <td>Place</td>
+                <td><input type="text" name="place" id="place" required></td>
+                <td><span class="error" id="placeError"></span></td>
+            </tr>
+            <tr>
+                <td>Phone</td>
+                <td><input type="tel" name="phone" id="phone" pattern="[0-9]{10}" required></td>
+                <td><span class="error" id="phoneError"></span></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="email" id="email" required></td>
+                <td><span class="error" id="emailError"></span></td>
+            </tr>
+            <tr>
+                <td>Qualification</td>
+                <td><input type="text" name="qua" id="qua" required></td>
+                <td><span class="error" id="quaError"></span></td>
+            </tr>
+            <tr>
+                <td>Upload Your Photo</td>
+                <td><input type="file" name="img1" id="img1" class="form-control" accept="image/*" required></td>
+                <td><span class="error" id="img1Error"></span></td>
+            </tr>
+            <tr>
+                <td>Upload Your Photo</td>
+                <td><input type="file" name="img2" id="img2" class="form-control" accept="image/*" required></td>
+                <td><span class="error" id="img2Error"></span></td>
+            </tr>
+            <tr>
+                <td>Upload Your Photo</td>
+                <td><input type="file" name="img3" id="img3" class="form-control" accept="image/*" required></td>
+                <td><span class="error" id="img3Error"></span></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" name="register" class="btn btn-success"></td>
+            </tr>
+        </table>
+    </form>
+
+    <script>
+        function validateForm() {
+            let valid = true;
+
+            // Clear previous error messages
+            document.getElementById("usernameError").innerText = "";
+            document.getElementById("passwordError").innerText = "";
+            document.getElementById("fnameError").innerText = "";
+            document.getElementById("lnameError").innerText = "";
+            document.getElementById("placeError").innerText = "";
+            document.getElementById("phoneError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("quaError").innerText = "";
+            document.getElementById("img1Error").innerText = "";
+            document.getElementById("img2Error").innerText = "";
+            document.getElementById("img3Error").innerText = "";
+
+            // Username validation
+            const username = document.getElementById("username").value;
+            if (username.length < 4) {
+                document.getElementById("usernameError").innerText = "Username must be at least 4 characters long";
+                valid = false;
+            }
+
+            // Password validation
+            const password = document.getElementById("password").value;
+            if (password.length < 6) {
+                document.getElementById("passwordError").innerText = "Password must be at least 6 characters long";
+                valid = false;
+            }
+
+            // First Name validation
+            const fname = document.getElementById("fname").value;
+            if (!fname.match(/^[a-zA-Z]+$/)) {
+                document.getElementById("fnameError").innerText = "First name can only contain letters";
+                valid = false;
+            }
+
+            // Last Name validation
+            const lname = document.getElementById("lname").value;
+            if (!lname.match(/^[a-zA-Z]+$/)) {
+                document.getElementById("lnameError").innerText = "Last name can only contain letters";
+                valid = false;
+            }
+
+            // Place validation
+            const place = document.getElementById("place").value;
+            if (!place.match(/^[a-zA-Z ]+$/)) {
+                document.getElementById("placeError").innerText = "Place can only contain letters and spaces";
+                valid = false;
+            }
+
+            // Phone validation
+            const phone = document.getElementById("phone").value;
+            if (!phone.match(/^[0-9]{10}$/)) {
+                document.getElementById("phoneError").innerText = "Phone number must be a 10-digit number";
+                valid = false;
+            }
+
+            // Email validation (handled automatically by input type="email")
+
+            // Qualification validation
+            const qua = document.getElementById("qua").value;
+            if (qua.trim() === "") {
+                document.getElementById("quaError").innerText = "Qualification cannot be empty";
+                valid = false;
+            }
+
+            // Image validation
+            const img1 = document.getElementById("img1").files.length;
+            const img2 = document.getElementById("img2").files.length;
+            const img3 = document.getElementById("img3").files.length;
+
+            if (img1 === 0) {
+                document.getElementById("img1Error").innerText = "Please upload Image 1";
+                valid = false;
+            }
+
+            if (img2 === 0) {
+                document.getElementById("img2Error").innerText = "Please upload Image 2";
+                valid = false;
+            }
+
+            if (img3 === 0) {
+                document.getElementById("img3Error").innerText = "Please upload Image 3";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script> -->
+    <br><br><br><br><br>
+
+
+{% include "footer.html" %}
+
+<!-- <style>
+    .error { color: red; }
+</style> -->

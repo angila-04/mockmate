@@ -1,0 +1,138 @@
+{% include "public_header.html" %}
+<br><br><br><br><br>
+
+<style>
+    body {
+        /* display: flex; */
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #2c3e50, #4ca1af);
+    }
+    .login-container {
+        margin-left: 35%;
+        background-color: rgba(255, 255, 255, 0.85);
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        max-width: 350px;
+        width: 100%;
+    }
+    .login-container h1 {
+        margin-bottom: 20px;
+        font-size: 24px;
+        color: #333;
+        text-transform: uppercase;
+    }
+    .login-container input {
+        width: 90%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 25px;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .login-container .btn-success {
+        width: 90%;
+        padding: 12px;
+        background-color: #4ca1af;
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background-color 0.3s;
+    }
+    .login-container .btn-success:hover {
+        background-color: #3c8e9e;
+    }
+    .login-container a {
+        display: block;
+        margin-top: 20px;
+        color: #4ca1af;
+        text-decoration: none;
+        font-size: 16px;
+    }
+    .login-container a:hover {
+        color: #2c3e50;
+    }
+    .error { 
+        color: red; 
+    }
+</style>
+</head>
+<body>
+<div class="login-container" >
+    <h1><u>LOGIN</u></h1>
+    <form method="post" onsubmit="return validateLoginForm()">
+        <input type="text" name="username" id="username" placeholder="User Name" required>
+        <span class="error" id="usernameError"></span>
+
+        <input type="password" name="password" id="password" placeholder="Password" required>
+        <span class="error" id="passwordError"></span>
+
+        <input type="submit" name="login" class="btn-success" value="Login">
+        <br>
+
+        Don't Have an Account?<a href="/user">REGISTER NOW</a>
+    </form>
+</div>
+
+<!-- <script>
+    function validateLoginForm() {
+        let valid = true;
+
+        // Clear previous error messages
+        document.getElementById("usernameError").innerText = "";
+        document.getElementById("passwordError").innerText = "";
+
+        // Username validation
+        const username = document.getElementById("username").value;
+        if (username.trim() === "") {
+            document.getElementById("usernameError").innerText = "Username is required";
+            valid = false;
+        }
+
+        // Password validation
+        const password = document.getElementById("password").value;
+        if (password.trim() === "") {
+            document.getElementById("passwordError").innerText = "Password is required";
+            valid = false;
+        }
+
+        return valid;
+    }
+</script> -->
+</body>
+
+
+    <!-- <h1 align="center"><u>LOGIN</u></h1>
+    <br><br>
+    <form method="post" align="center">
+        <table align="center">
+          
+            <tr>
+                <td> User Name</td>
+                <td><input type="text" name="username"></td>
+            </tr>
+            <br>
+            <tr>
+                <td>Password</td>
+                <td><input type="password" name="password"></td>
+            </tr>
+            <br>
+          
+            <tr>
+                <td><input type="submit" name="login"></td>
+            </tr>
+
+        </table>
+        <br><br><br>
+        Dont Have an Account <a href="/user">REGISTER NOW</a>
+    </form> -->
+     <br><br><br><br><br>
+      <!-- {% include "footer.html" %} -->

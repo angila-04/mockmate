@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Virtual environment
+venv/
+
+# ML / AI large files
+*.h5
+*.pickle
+*.pickles
+
+# OS
+.DS_Store

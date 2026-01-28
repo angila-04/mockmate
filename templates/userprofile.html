@@ -1,0 +1,110 @@
+{% include 'user_header.html' %}
+<br><br><br><br><br>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .profile-header img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .profile-details {
+            margin-top: 20px;
+        }
+        .profile-details th {
+            width: 30%;
+        }
+        .profile-details td {
+            width: 70%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="profile-header">
+            <h2>{{data['view'][0]['fname']}} {{data['view'][0]['lname']}}</h2>
+        </div>
+        <div class="profile-details">
+            {% if data['up'] %}
+                <form method="post">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>First Name</th>
+                            <td><input type="text" class="form-control" name="fname" value="{{data['view'][0]['fname']}}"></td>
+                        </tr>
+                        <tr>
+                            <th>Last Name</th>
+                            <td><input type="text" class="form-control" name="lname" value="{{data['view'][0]['lname']}}"></td>
+                        </tr>
+                        <tr>
+                            <th>Place</th>
+                            <td><input type="text" class="form-control" name="place" value="{{data['view'][0]['place']}}"></td>
+                        </tr>
+                        <tr>
+                            <th>Phone</th>
+                            <td><input type="number" class="form-control" name="phone" value="{{data['view'][0]['phone']}}"></td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td><input type="email" class="form-control" name="email" value="{{data['view'][0]['email']}}"></td>
+                        </tr>
+                        <tr>
+                            <th>Qualification</th>
+                            <td><input type="text" class="form-control" name="qualification" value="{{data['view'][0]['qualification']}}"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="text-center">
+                                <input type="submit" class="btn btn-primary" name="submit" value="Save Changes">
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+            {% else %}
+                <table class="table table-bordered">
+                    <tr>
+                        <th>First Name</th>
+                        <td>{{data['view'][0]['fname']}}</td>
+                    </tr>
+                    <tr>
+                        <th>Last Name</th>
+                        <td>{{data['view'][0]['lname']}}</td>
+                    </tr>
+                    <tr>
+                        <th>Place</th>
+                        <td>{{data['view'][0]['place']}}</td>
+                    </tr>
+                    <tr>
+                        <th>Phone</th>
+                        <td>{{data['view'][0]['phone']}}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{data['view'][0]['email']}}</td>
+                    </tr>
+                    <tr>
+                        <th>Qualification</th>
+                        <td>{{data['view'][0]['qualification']}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            <a href="?action=update" class="btn btn-info">Update Profile</a>
+                        </td>
+                    </tr>
+                </table>
+            {% endif %}
+        </div>
+    </div>
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+    <br><br><br><br><br>
+    {% include 'footer.html' %}
